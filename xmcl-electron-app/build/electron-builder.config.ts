@@ -13,23 +13,23 @@ const linuxPackageScripts = {
 }
 
 export const config = {
-  productName: 'XMCL',
-  appId: 'xmcl',
+  productName: 'UCHIHA LAUNCHER',
+  appId: 'com.uchiha.launcher',
   directories: {
     output: 'build/output',
     buildResources: 'build',
     app: '.',
   },
   protocols: {
-    name: 'XMCL',
-    schemes: ['xmcl'],
+    name: 'UCHIHA LAUNCHER',
+    schemes: ['uchiha'],
   },
   // assign publish for auto-updater
   // set this to your own repo!
   publish: [{
     provider: 'github',
-    owner: 'voxelum',
-    repo: 'x-minecraft-launcher',
+    owner: 'ganesh102247-netizen',
+    repo: 'Uchiha-launcher-x',
   }],
   files: [{
     from: 'dist',
@@ -45,18 +45,18 @@ export const config = {
     to: 'agent-skills',
     filter: ['**/*.md'],
   }],
-  artifactName: 'xmcl-${version}-${platform}-${arch}.${ext}',
+  artifactName: 'Uchiha-Launcher-${version}-${platform}-${arch}.${ext}',
   appx: {
-    displayName: 'XMCL',
-    applicationId: 'xmcl',
-    identityName: 'xmcl',
+    displayName: 'UCHIHA LAUNCHER',
+    applicationId: 'uchiha',
+    identityName: 'uchiha',
     backgroundColor: 'transparent',
     publisher: process.env.PUBLISHER,
-    publisherDisplayName: 'CI010',
+    publisherDisplayName: 'UCHIHA',
     setBuildNumber: true,
   },
   dmg: {
-    artifactName: 'xmcl-${version}-${arch}.${ext}',
+    artifactName: 'Uchiha-Launcher-${version}-${arch}.${ext}',
     contents: [
       {
         x: 410,
@@ -72,7 +72,7 @@ export const config = {
     ],
   },
   mac: {
-    icon: 'icons/dark.icns',
+    icon: 'icons/uchiha.icns',
     darkModeSupport: true,
     target: [
       {
@@ -81,7 +81,7 @@ export const config = {
       },
     ],
     extendInfo: {
-      NSLocalNetworkUsageDescription: 'XMCL and Minecraft need access to your local network to discover and connect to LAN games and servers.',
+      NSLocalNetworkUsageDescription: 'UCHIHA LAUNCHER and Minecraft need access to your local network to discover and connect to LAN games and servers.',
       NSMicrophoneUsageDescription: 'A Minecraft mod wants to access your microphone.',
       NSCameraUsageDescription: 'Please give us access to your camera',
       'com.apple.security.device.audio-input': true,
@@ -93,31 +93,32 @@ export const config = {
       certificateFile: undefined as string | undefined,
       publisherName: 'CI010',
     },
-    icon: 'icons/dark.ico',
+    icon: 'icons/uchiha.ico',
     electronLanguages: ['en-US'],
     target: [
       {
+        target: 'nsis',
+        arch: ['x64'],
+      },
+      {
         target: 'zip',
-        arch: [
-          'x64',
-          'ia32',
-        ],
+        arch: ['x64'],
       },
       'appx',
     ],
   },
   linux: {
-    executableName: 'xmcl',
+    executableName: 'uchiha-launcher',
     electronLanguages: ['en-US'],
     desktop: {
       entry: {
-        MimeType: 'x-scheme-handler/xmcl',
-        StartupWMClass: 'xmcl',
+        MimeType: 'x-scheme-handler/uchiha',
+        StartupWMClass: 'uchiha-launcher',
       },
     },
     category: 'Game',
-    icon: 'icons/dark.icns',
-    artifactName: 'xmcl-${version}-${arch}.${ext}',
+    icon: 'icons/uchiha.icns',
+    artifactName: 'Uchiha-Launcher-${version}-${arch}.${ext}',
     target: [
       { target: 'deb', arch: ['x64', 'arm64'] },
       { target: 'rpm', arch: ['x64', 'arm64'] },

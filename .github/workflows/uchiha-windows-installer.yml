@@ -1,0 +1,58 @@
+name: Uchiha Windows Installer
+
+on:
+  push:
+    branches:
+      - uchiha-branding
+    paths:
+      - 'xmcl-runtime/**'
+      - 'xmcl-runtime-api/**'
+      - 'xmcl-keystone-ui/**'
+      - 'xmcl-electron-app/**'
+      - 'icons/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/uchiha-windows-installer.yml'
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      NODE_ENV: production
+      BUILD_TARGET: win
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.10.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build launcher UI
+        run: pnpm run --prefix xmcl-keystone-ui build
+      - name: Build Windows installer
+        run: pnpm run --prefix xmcl-electron-app build
+      - name: Upload installer files
+        uses: actions/upload-artifact@v6
+        with:
+          name: UCHIHA-LAUNCHER-Windows-x64
+          path: |
+            xmcl-electron-app/build/output/*.exe
+            xmcl-electron-app/build/output/*.exe.blockmap
+            xmcl-electron-app/build/output/*.zip
+            xmcl-electron-app/build/output/*.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
