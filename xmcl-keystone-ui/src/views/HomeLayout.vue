@@ -64,7 +64,7 @@ useGamepadInnerNav({
 })
 
 const removeAfterEach = router.afterEach((r) => {
-  document.title = `XMCL - ${r.fullPath}`
+  document.title = `UCHIHA LAUNCHER - ${r.fullPath}`
   if (containerRef.value) {
     containerRef.value.scrollTop = 0
   }
