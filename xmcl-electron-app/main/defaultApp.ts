@@ -1,6 +1,6 @@
 import defaultUrl from '@renderer/index.html'
 import { InstalledAppManifest } from '@xmcl/runtime-api'
-import uchihaIcon from '../../icons/uchiha.webp'
+import uchihaIcon from '../../icons/uchiha.png'
 import { HAS_DEV_SERVER, HOST } from './constant'
 
 const manifest: InstalledAppManifest = {
