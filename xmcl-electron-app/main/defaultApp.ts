@@ -1,6 +1,5 @@
 import defaultUrl from '@renderer/index.html'
 import { InstalledAppManifest } from '@xmcl/runtime-api'
-import { platform } from 'os'
 import uchihaIcon from '../../icons/uchiha.webp'
 import { HAS_DEV_SERVER, HOST } from './constant'
 
@@ -25,14 +24,14 @@ const manifest: InstalledAppManifest = {
   screenshots: [],
   ratio: false,
   iconUrls: {
-    icon: platform() === 'win32' ? lightIco : lightIcon,
-    darkIcon: platform() === 'win32' ? darkIco : darkIcon,
+    icon: uchihaIcon,
+    darkIcon: uchihaIcon,
 
-    trayIcon: lightTray,
-    darkTrayIcon: darkTray,
+    trayIcon: uchihaIcon,
+    darkTrayIcon: uchihaIcon,
 
-    dockIcon: lightIcon,
-    darkDockIcon: darkIcon,
+    dockIcon: uchihaIcon,
+    darkDockIcon: uchihaIcon,
   },
   defaultWidth: 1200,
   defaultHeight: 720
