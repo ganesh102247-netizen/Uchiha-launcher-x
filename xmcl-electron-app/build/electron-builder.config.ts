@@ -48,11 +48,11 @@ export const config = {
   artifactName: 'Uchiha-Launcher-${version}-${platform}-${arch}.${ext}',
   appx: {
     displayName: 'UCHIHA LAUNCHER',
-    applicationId: 'xmcl',
-    identityName: 'xmcl',
+    applicationId: 'uchiha',
+    identityName: 'uchiha',
     backgroundColor: 'transparent',
     publisher: process.env.PUBLISHER,
-    publisherDisplayName: 'CI010',
+    publisherDisplayName: 'UCHIHA',
     setBuildNumber: true,
   },
   dmg: {
@@ -117,7 +117,7 @@ export const config = {
     },
     category: 'Game',
     icon: 'icons/dark.icns',
-    artifactName: 'xmcl-${version}-${arch}.${ext}',
+    artifactName: 'Uchiha-Launcher-${version}-${arch}.${ext}',
     target: [
       { target: 'deb', arch: ['x64', 'arm64'] },
       { target: 'rpm', arch: ['x64', 'arm64'] },
