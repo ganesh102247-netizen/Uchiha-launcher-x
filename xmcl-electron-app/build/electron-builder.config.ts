@@ -13,23 +13,23 @@ const linuxPackageScripts = {
 }
 
 export const config = {
-  productName: 'XMCL',
-  appId: 'xmcl',
+  productName: 'UCHIHA LAUNCHER',
+  appId: 'com.uchiha.launcher',
   directories: {
     output: 'build/output',
     buildResources: 'build',
     app: '.',
   },
   protocols: {
-    name: 'XMCL',
-    schemes: ['xmcl'],
+    name: 'UCHIHA LAUNCHER',
+    schemes: ['uchiha'],
   },
   // assign publish for auto-updater
   // set this to your own repo!
   publish: [{
     provider: 'github',
-    owner: 'voxelum',
-    repo: 'x-minecraft-launcher',
+    owner: 'ganesh102247-netizen',
+    repo: 'Uchiha-launcher-x',
   }],
   files: [{
     from: 'dist',
@@ -45,9 +45,9 @@ export const config = {
     to: 'agent-skills',
     filter: ['**/*.md'],
   }],
-  artifactName: 'xmcl-${version}-${platform}-${arch}.${ext}',
+  artifactName: 'Uchiha-Launcher-${version}-${platform}-${arch}.${ext}',
   appx: {
-    displayName: 'XMCL',
+    displayName: 'UCHIHA LAUNCHER',
     applicationId: 'xmcl',
     identityName: 'xmcl',
     backgroundColor: 'transparent',
@@ -56,7 +56,7 @@ export const config = {
     setBuildNumber: true,
   },
   dmg: {
-    artifactName: 'xmcl-${version}-${arch}.${ext}',
+    artifactName: 'Uchiha-Launcher-${version}-${arch}.${ext}',
     contents: [
       {
         x: 410,
@@ -81,7 +81,7 @@ export const config = {
       },
     ],
     extendInfo: {
-      NSLocalNetworkUsageDescription: 'XMCL and Minecraft need access to your local network to discover and connect to LAN games and servers.',
+      NSLocalNetworkUsageDescription: 'UCHIHA LAUNCHER and Minecraft need access to your local network to discover and connect to LAN games and servers.',
       NSMicrophoneUsageDescription: 'A Minecraft mod wants to access your microphone.',
       NSCameraUsageDescription: 'Please give us access to your camera',
       'com.apple.security.device.audio-input': true,
@@ -107,12 +107,12 @@ export const config = {
     ],
   },
   linux: {
-    executableName: 'xmcl',
+    executableName: 'uchiha-launcher',
     electronLanguages: ['en-US'],
     desktop: {
       entry: {
-        MimeType: 'x-scheme-handler/xmcl',
-        StartupWMClass: 'xmcl',
+        MimeType: 'x-scheme-handler/uchiha',
+        StartupWMClass: 'uchiha-launcher',
       },
     },
     category: 'Game',
