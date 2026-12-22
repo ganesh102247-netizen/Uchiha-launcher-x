@@ -9,6 +9,7 @@ on:
       - 'xmcl-runtime-api/**'
       - 'xmcl-keystone-ui/**'
       - 'xmcl-electron-app/**'
+      - 'icons/**'
       - 'packages/**'
       - 'pnpm-lock.yaml'
       - '.github/workflows/uchiha-windows-installer.yml'
