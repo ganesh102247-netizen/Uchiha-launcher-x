@@ -97,11 +97,12 @@ export const config = {
     electronLanguages: ['en-US'],
     target: [
       {
+        target: 'nsis',
+        arch: ['x64'],
+      },
+      {
         target: 'zip',
-        arch: [
-          'x64',
-          'ia32',
-        ],
+        arch: ['x64'],
       },
       'appx',
     ],
