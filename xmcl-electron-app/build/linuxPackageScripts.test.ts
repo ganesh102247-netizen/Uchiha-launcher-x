@@ -97,7 +97,7 @@ esac
     expect(commands()).not.toContain('chmod 0755')
     expect(commands()).toContain('update-alternatives --install')
     expect(commands()).toContain('apparmor_parser --replace --write-cache --skip-read-cache')
-    expect(readFileSync(installedProfile, 'utf8')).toContain('"/opt/xmcl/xmcl"')
+    expect(readFileSync(installedProfile, 'utf8')).toContain(`"/opt/xmcl/${config.linux.executableName}"`)
   })
 
   it.each(['chown', 'chmod'])('fails installation when %s fails', (command) => {
