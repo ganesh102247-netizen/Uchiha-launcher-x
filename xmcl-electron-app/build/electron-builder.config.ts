@@ -116,7 +116,7 @@ export const config = {
       },
     },
     category: 'Game',
-    icon: 'icons/dark.icns',
+    icon: 'icons/uchiha.icns',
     artifactName: 'Uchiha-Launcher-${version}-${arch}.${ext}',
     target: [
       { target: 'deb', arch: ['x64', 'arm64'] },
