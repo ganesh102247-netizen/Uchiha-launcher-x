@@ -72,7 +72,7 @@ export const config = {
     ],
   },
   mac: {
-    icon: 'icons/dark.icns',
+    icon: 'icons/uchiha.icns',
     darkModeSupport: true,
     target: [
       {
@@ -93,7 +93,7 @@ export const config = {
       certificateFile: undefined as string | undefined,
       publisherName: 'CI010',
     },
-    icon: 'icons/dark.ico',
+    icon: 'icons/uchiha.ico',
     electronLanguages: ['en-US'],
     target: [
       {
